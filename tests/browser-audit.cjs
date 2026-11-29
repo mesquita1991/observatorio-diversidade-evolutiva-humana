@@ -33,6 +33,16 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[360,800]]){
  await page.click('#ac-finish');
  assert.ok((await page.locator('#ac-progress').innerText()).includes('1 de 16'));
  assert.equal(await page.locator('#ac-certificate').isDisabled(),true);
+ if(width===1440){
+ for(let i=1;i<16;i++){await page.selectOption('#ac-unit',String(i));await page.click('#ac-unit-test');await page.evaluate(()=>{for(const el of document.querySelectorAll('#ac-questions input[value="0"]'))el.click()});await page.click('#ac-finish');}
+ await page.click('#ac-post');await page.evaluate(()=>{for(const el of document.querySelectorAll('#ac-questions input[value="1"]'))el.click()});await page.click('#ac-finish');assert.equal(await page.locator('#ac-certificate').isDisabled(),true);
+ await page.click('#ac-post');await page.evaluate(()=>{for(const el of document.querySelectorAll('#ac-questions input[value="0"]'))el.click()});await page.click('#ac-finish');assert.equal(await page.locator('#ac-certificate').isDisabled(),false);
+ assert.deepEqual(await page.evaluate(()=>({first:acState.post.score,best:acState.postBest.score,done:Object.keys(acState.done).length})),{first:0,best:16,done:16});
+ assert.equal(await page.evaluate(()=>acEligible('ret7')),false);
+ await page.evaluate(()=>{acState.post.at-=8*86400000;acDashboard();});assert.equal(await page.locator('#ac-ret7').isDisabled(),false);assert.equal(await page.locator('#ac-ret30').isDisabled(),true);
+ await page.click('#ac-ret7');await page.evaluate(()=>{for(const el of document.querySelectorAll('#ac-questions input[value="0"]'))el.click()});await page.click('#ac-finish');assert.equal(await page.evaluate(()=>acState.retention.ret7.score),16);
+ const cert=page.waitForEvent('download');await page.click('#ac-certificate');assert.equal((await cert).suggestedFilename(),'academia-conclusao.txt');
+ }
  await page.locator('#academia details').first().locator('summary').click();
  await page.click('[data-research-preset="1kg"]');
  assert.equal(await page.locator('#records tbody tr').count(),234);

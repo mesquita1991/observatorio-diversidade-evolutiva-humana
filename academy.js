@@ -1,7 +1,7 @@
 
 const acUnits=JSON.parse(document.getElementById('academy-data').textContent);
 const acKey='odeh-academy-3-local';
-const acDefault=()=>({done:{},attempts:{},pre:null,post:null,retention:{},review:{},completedAt:null});
+const acDefault=()=>({done:{},attempts:{},pre:null,post:null,postBest:null,retention:{},review:{},completedAt:null});
 let acState=acDefault(),acStorage=true,acIndex=0,acSession=null;
 try{const raw=localStorage.getItem(acKey);if(raw){const v=JSON.parse(raw);if(v&&v.done&&v.attempts&&v.review)acState={...acDefault(),...v};}}catch{acStorage=false;}
 function acSave(){try{localStorage.setItem(acKey,JSON.stringify(acState));}catch{acStorage=false;}$('ac-storage').textContent=acStorage?'Progresso salvo neste navegador. Nenhum envio de respostas ao servidor.':'Armazenamento indisponível: o progresso vale apenas nesta sessão.';}
@@ -21,7 +21,7 @@ function acDashboard(){
  $('ac-unit').innerHTML=acUnits.map((u,i)=>'<option value="'+i+'">'+u.id+'. '+esc(u.title)+(acState.done[u.id]?' — concluída':'')+'</option>').join('');
  $('ac-unit').value=String(acIndex);
  $('ac-due').textContent=Object.values(acState.review).filter(v=>v.due<=acNow()).length+' questões disponíveis para revisão espaçada.';
- $('ac-certificate').disabled=!(n===16&&acState.pre&&acState.post&&acState.post.score>=14);
+ $('ac-certificate').disabled=!(n===16&&acState.pre&&acState.post&&(acState.postBest||acState.post).score>=14);
  $('ac-ret7').disabled=!acEligible('ret7');$('ac-ret30').disabled=!acEligible('ret30');
  acSave();
 }
@@ -39,7 +39,7 @@ function acStart(mode){
  $('ac-eval').open=true;
  $('ac-result').textContent='Responda todas as '+qs.length+' questões. '+(mode==='unit'||mode==='review'?'O comentário aparece ao responder.':'O resultado aparece ao finalizar.');
  $('ac-questions').innerHTML=qs.map((q,i)=>{
-  const shift=(i+Number(q.id.split('-')[0]))%3,choices=q.choices.map((_,k)=>(k+shift)%3);
+  const choices=q.choices.map((_,k)=>k);for(let k=choices.length-1;k>0;k--){const n=Math.floor(Math.random()*(k+1));[choices[k],choices[n]]=[choices[n],choices[k]];}
   return '<fieldset class="edu-question"><legend>'+esc((i+1)+'. '+q.prompt)+'</legend>'+choices.map(k=>'<label class="edu-option"><input type="radio" name="ac-q'+i+'" value="'+k+'"><span>'+esc(q.choices[k])+'</span></label>').join('')+'<p id="ac-feedback-'+i+'" role="status"></p></fieldset>';
  }).join('');
  $('ac-questions').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{const i=Number(el.name.slice(4));acSession.answers[i]=Number(el.value);if(['unit','review'].includes(mode))$('ac-feedback-'+i).textContent=(Number(el.value)===qs[i].correct?'Correto. ':'Revise: ')+qs[i].why;}));
@@ -50,8 +50,8 @@ function acFinish(){
  const {mode,qs,answers,unit}=acSession,score=qs.filter((q,i)=>answers[i]===q.correct).length,at=acNow();
  const record={score,total:qs.length,at,ids:qs.map(q=>q.id)};
  qs.forEach((q,i)=>{const ok=answers[i]===q.correct;const prev=acState.attempts[q.id]||{right:0,wrong:0};prev[ok?'right':'wrong']++;acState.attempts[q.id]=prev;const step=ok?Math.min((acState.review[q.id]?.step||0)+1,3):0;acState.review[q.id]={step,due:at+[1,3,7,30][step]*acDay};$('ac-feedback-'+i).textContent=(ok?'Correto. ':'Resposta correta: '+q.choices[q.correct]+'. ')+q.why;});
- if(mode==='pre'&&!acState.pre)acState.pre=record;
- if(mode==='post'&&!acState.post){acState.post=record;acState.completedAt=at;}
+ if(mode==='pre'&&!acState.pre){record.priorPractice=Object.keys(acState.attempts).some(id=>!qs.some(q=>q.id===id))||Object.keys(acState.done).length>0;acState.pre=record;}
+ if(mode==='post'){if(!acState.post){acState.post=record;acState.completedAt=at;}if(!acState.postBest||score>acState.postBest.score)acState.postBest=record;}
  if(mode==='ret7'||mode==='ret30'){if(!acState.retention[mode])acState.retention[mode]=record;}
  if(mode==='unit'&&score>=2)acState.done[acUnits[unit].id]=record;
  $('ac-result').textContent='Resultado: '+score+' de '+qs.length+'. '+(mode==='unit'?(score>=2?'Unidade concluída.':'Revise a unidade e tente novamente.'):'Primeira avaliação registrada; novas tentativas não substituem a linha de base.');
@@ -60,6 +60,8 @@ function acFinish(){
 function acReport(certificate=false){
  const n=Object.keys(acState.done).length;
  const lines=['Academia Digital de Genética Humana — '+(certificate?'Comprovante autodeclarado de conclusão':'Relatório pessoal de aprendizagem'),'Versão '+snapshot.version,'Data '+new Date().toISOString(),n+'/16 unidades concluídas','Diagnóstico: '+(acState.pre?acState.pre.score+'/16':'não realizado'),'Avaliação final: '+(acState.post?acState.post.score+'/16':'não realizada')];
+ if(acState.postBest)lines.push('Melhor avaliação final: '+acState.postBest.score+'/16 (não substitui a primeira).');
+ if(acState.pre?.priorPractice)lines.push('Diagnóstico feito após prática prévia; não constitui medida inicial independente.');
  if(acState.pre&&acState.post)lines.push('Diferença descritiva entre formas distintas: '+((acState.post.score-acState.pre.score)/16*100).toFixed(2)+' pontos percentuais. Formas ainda não validadas como equivalentes; não demonstra efeito causal.');
  for(const k of ['ret7','ret30'])lines.push('Reavaliação '+k.slice(3)+' dias: '+(acState.retention[k]?acState.retention[k].score+'/16':'não realizada'));
  acUnits.forEach(u=>lines.push(u.id+'. '+u.title+' — '+(acState.done[u.id]?'concluída':'pendente')));
