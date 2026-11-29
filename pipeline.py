@@ -165,7 +165,7 @@ def build(cached=False):
         r["sample_scope"]="1KG superpopulação (sobreposta)" if code in groups else ("1KG população constituinte" if code.startswith("1KG-") else "Estudo curado externo")
         r["panel_group"]=code if code in groups else membership.get(code.removeprefix("1KG-"))
     assert len({r["id"] for r in records})==len(records)
-    snap.update(version="2.1.0",scientific_review=review,records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
+    snap.update(version="2.2.0",scientific_review=review,records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
     site=BASE/"site"
     if site.exists(): shutil.rmtree(site)
     site.mkdir()
@@ -177,7 +177,7 @@ def build(cached=False):
     if batch: dump(site/"raw-1000genomas.json",batch)
     new_json=json.dumps(snap,ensure_ascii=False).replace("</","<\\/")
     html=original.replace("const snapshot="+original.split("const snapshot=",1)[1].split(";const world=",1)[0]+";const world=","const snapshot="+new_json+";const world=",1)
-    html=html.replace("V1.0","V2.1.0").replace("v1.0","v2.1.0")
+    html=html.replace("V1.0","V2.2.0").replace("v1.0","v2.2.0")
     html=html.replace("new Set(current.map(marker)).size,'Marcadores'","new Set(current.map(r=>[r.gene,r.variant,r.allele].join('|'))).size,'Marcadores'")
     html=html.replace("current.map(r=>[marker(r),markerLabel(r)])","current.map(r=>[marker(r),markerLabel(r)+' — '+r.measure])")
     html=html.replace("markerLabel(current.find(r=>marker(r)===m))","markerLabel(current.find(r=>marker(r)===m))+' — '+current.find(r=>marker(r)===m).measure")
@@ -220,7 +220,10 @@ def build(cached=False):
     html=html.replace('<div id="timeline"></div>','<div id="timeline"></div><div class="actions"><button data-report-mode="time">Relatório temporal</button></div>')
     html=html.replace('<button id="cmpdownload">Exportar cálculo JSON</button>','<button id="cmpdownload">Exportar cálculo JSON</button><button data-report-mode="comparison">Relatório da comparação</button>')
     html=html.replace('</script></html>',(BASE/"research.js").read_text(encoding="utf-8")+'\n</script></html>',1)
-    assert 'id="reportmode"' in html and 'function makeReport' in html
+    for anchor,name in [('id="scope" aria-live="polite"></p>','selection'),('id="maplist"></div>','map'),('id="timeline"></div>','time'),('id="comparison" aria-live="polite"></div>','comparison')]:
+        assert anchor in html
+        html=html.replace(anchor,anchor+'<details class="plain-guide"><summary>O que esses resultados significam?</summary><div class="plain-explanation" id="plain-'+name+'"></div></details>',1)
+    assert 'id="reportmode"' in html and 'function makeReport' in html and 'function plainNarrative' in html
     status=("Ingestão automática validada: "+batch["retrieved_at"] if batch else "Ingestão automática ainda sem snapshot validado.")
     links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a> · <a href="scientific-review.json">Revisão bibliográfica</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
     html=html.replace("</header>",'<p>'+status+' · 83 registros curados preservados. '+str(len(records)-83)+' novos registros.</p>'+links+'</header>',1)

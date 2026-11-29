@@ -23,3 +23,6 @@ Os registros 77–83 foram conferidos em Kenny et al. (2012), DOI 10.1126/scienc
 
 ## v2.1.0 — pesquisa e exportação
 Mantém os 317 registros e o layout original. A camada research.js + research-layout.json é incorporada ao HTML no build, sem dependências em runtime. Presets, links reproduzíveis, relatórios da seleção, mapa, comparação, série temporal e atlas completo. TXT, HTML autônomo, impressão A4/PDF pelo navegador, cópia e prévia; todas as observações e campos do recorte, referências, limitações e hashes. Contraste do heatmap calculado pela luminância relativa WCAG. Testes Playwright abrangem os relatórios e downloads. Não duplica artificialmente observações nem integra novas bases.
+
+## v2.2.0 — linguagem simples
+Explicações contextuais dos filtros, atalhos, seletores e resultados; texto adaptativo por recorte, comparação, mapa, série temporal e atlas. Relatório simples padrão e modo científico completo preservado (com apêndice explicativo). Sem IA externa, sem novas bases, sem inferências individuais. Textos determinados pelas observações e regras explícitas; exportação TXT/HTML/PDF continua local. Testes de ausência de dados, comparação, série temporal, filtros, escopo e preservação da base.
