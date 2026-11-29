@@ -10,7 +10,7 @@ def require(ok,msg):
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def audit():
     snap=json.loads((SITE/"snapshot.json").read_text())
-    raw=json.loads((SITE/"raw-1000genomas.json","scientific-review.json").read_text())
+    raw=json.loads((SITE/"raw-1000genomas.json").read_text())
     base=parse_base((ROOT/"curated.html").read_text())["records"]
     records=snap["records"]
     old=[r for r in records if r["id"]<1000]
@@ -73,7 +73,7 @@ def audit():
         for id,meta,f,an,ac in rows:
             r=next(x for x in records if x["id"]==id)
             require(json.loads(meta)==r and (f,an,ac)==(r["frequency"],r["n_alleles"],r["allele_count"]),"SQLite field mismatch")
-    manifest={"status":"passed","curated":83,"automated":234,"total":317,"populations":26,"variants":9,"derived_zeros":zeros,"complete_denominators":234,"superpopulation_reconciliations":reconciled,"max_curated_difference_pp":100*maximum_delta,"retrieved_at":raw["retrieved_at"],"ensembl_release":raw["ensembl_release"],"files":{n:sha(SITE/n) for n in ("index.html","snapshot.json","observacoes.csv","observatorio.sqlite","raw-1000genomas.json")}}
+    manifest={"status":"passed","curated":83,"automated":234,"total":317,"populations":26,"variants":9,"derived_zeros":zeros,"complete_denominators":234,"superpopulation_reconciliations":reconciled,"max_curated_difference_pp":100*maximum_delta,"retrieved_at":raw["retrieved_at"],"ensembl_release":raw["ensembl_release"],"files":{n:sha(SITE/n) for n in ("index.html","snapshot.json","observacoes.csv","observatorio.sqlite","raw-1000genomas.json","scientific-review.json")}}
     (SITE/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
     print("ACCEPTANCE",json.dumps(manifest,sort_keys=True))
 def public(url):

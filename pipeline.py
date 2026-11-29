@@ -203,8 +203,8 @@ def build(cached=False):
     html=html.replace('class="scroll" id="heat"','class="scroll" id="heat" tabindex="0" role="region" aria-label="Matriz de frequências"').replace('class="scroll" id="records"','class="scroll" id="records" tabindex="0" role="region" aria-label="Tabela de observações"')
     html=html.replace('<section class="metrics" id="metrics" aria-live="polite">','<section class="metrics" id="metrics" aria-label="Indicadores" aria-live="polite">')
     html=html.replace("</style>",".skip{position:absolute;left:12px;top:-100px;background:white;color:#17373c;padding:12px;z-index:99}.skip:focus{top:12px}header a{color:#d2ffff;text-decoration:underline}.grid>*{min-width:0}.scroll{max-width:100%}.filters>*{min-width:0}select{max-width:100%}summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #126d72;outline-offset:3px}@media(max-width:750px){.grid{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.filters{grid-template-columns:minmax(0,1fr)}} </style>",1)
-    html=html.replace("a[0].frequency>.65?'white':'#17373c'","a[0].frequency>.48?'white':'#17373c'")
-    html=html.replace("r.frequency>.65?'white':'#193e43'","r.frequency>.48?'white':'#193e43'")
+    html=html.replace("a[0].frequency>.65?'white':'#17373c'","a[0].frequency>.8?'white':'#000000'")
+    html=html.replace("r.frequency>.65?'white':'#193e43'","r.frequency>.8?'white':'#000000'")
     status=("Ingestão automática validada: "+batch["retrieved_at"] if batch else "Ingestão automática ainda sem snapshot validado.")
     links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a> · <a href="scientific-review.json">Revisão bibliográfica</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
     html=html.replace("</header>",'<p>'+status+' · 83 registros curados preservados. '+str(len(records)-83)+' novos registros.</p>'+links+'</header>',1)
