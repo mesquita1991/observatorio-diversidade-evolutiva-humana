@@ -14,3 +14,6 @@ Site: https://mesquita1991.github.io/observatorio-diversidade-evolutiva-humana/
 
 ## Correção de ingestão
 A Ensembl REST usa `allele_count`. Zero derivado só é aceito em locus autossômico, com alelo alvo confirmado na montagem e em outra população da fase 3, soma de frequências igual a 1 e contagens totalizando 2N do painel. Caso contrário, o pipeline falha sem substituir o snapshot. Ver https://rest.ensembl.org/documentation/info/variation_id .
+
+## Consolidação v2.0.1
+A publicação exige reconciliação independente dos 234 pares marcador/população, denominadores autossômicos completos, 45 agrupamentos (AC/AN) e concordância com os valores curados arredondados a 0,1 ponto percentual. O manifesto SHA-256 comprova equivalência dos arquivos JSON, HTML, CSV e SQLite, e a etapa pós-deploy verifica HTTP e os hashes servidos. O escopo permanece exclusivamente 1KG Phase 3; não representa a diversidade genômica global. Não somar os cinco agrupamentos curados às 26 populações constituintes; são amostras sobrepostas. A verificação dos dados brutos é de consistência e reconciliação, não uma replicação independente do estudo original. Sete observações curadas continuam pendentes de revisão bibliográfica. A auditoria de acessibilidade ainda é pendente.

@@ -135,7 +135,7 @@ def build(cached=False):
             payload=batch["payloads"][rs]
             if payload.get("name")!=rs: raise ValueError("rsID mismatch")
             mappings=payload.get("mappings",[])
-            if not any(str(m.get("seq_region_name","")) in {str(c) for c in range(1,23)} and m.get("strand")==1 and target in m.get("allele_string","").split("/") for m in mappings):
+            if not any(m.get("assembly_name")=="GRCh38" and str(m.get("seq_region_name","")) in {str(c) for c in range(1,23)} and m.get("strand")==1 and target in m.get("allele_string","").split("/") for m in mappings):
                 raise ValueError("target not confirmed in forward autosomal mapping: "+rs)
             freq=normalize(payload,target)
             reported={x["population"][len(PREFIX):] for x in payload["populations"] if x["population"].startswith(PREFIX) and x["allele"].upper()==target}
@@ -147,7 +147,7 @@ def build(cached=False):
                 records.append(dict(ref,id=1000+i*100+j,population_code="1KG-"+p,population=name,region=region,longitude=lon,latitude=lat,geo_precision="Âncora ilustrativa da população amostral, não local individual",frequency=f,measure="Frequência alélica Ensembl 1KG fase 3",n_individuals=None,n_alleles=den,allele_count=count,ci_low=None,ci_high=None,selection_s=None,source_url=url,locator=PREFIX+p,phenotype="Consultar estudo curado do marcador; não inferido pela API",selection="Não avaliada nesta ingestão",evolution_period="Não avaliado nesta ingestão",note=("Zero derivado de contagens completas (2N); alelo omitido pela API." if p not in reported else "Alelo reportado pela Ensembl. N por locus somente se contagens completas."),verification="Validada automaticamente (estrutura e consistência)",n_basis="Contagem alélica reportada; N de indivíduos não inferido",sample_period="Contemporâneo",bp_old=None,bp_young=None,time_order=None))
         assert len(records)==83+9*26
     assert len({r["id"] for r in records})==len(records)
-    snap.update(version="2.0.0",records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None})
+    snap.update(version="2.0.1",records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
     site=BASE/"site"
     if site.exists(): shutil.rmtree(site)
     site.mkdir()
@@ -158,10 +158,19 @@ def build(cached=False):
     if batch: dump(site/"raw-1000genomas.json",batch)
     new_json=json.dumps(snap,ensure_ascii=False).replace("</","<\\/")
     html=original.replace("const snapshot="+original.split("const snapshot=",1)[1].split(";const world=",1)[0]+";const world=","const snapshot="+new_json+";const world=",1)
-    html=html.replace("V1.0","V2.0").replace("v1.0","v2.0")
+    html=html.replace("V1.0","V2.0.1").replace("v1.0","v2.0.1")
+    html=html.replace("new Set(current.map(marker)).size,'Marcadores'","new Set(current.map(r=>[r.gene,r.variant,r.allele].join('|'))).size,'Marcadores'")
+    html=html.replace("current.map(r=>[marker(r),markerLabel(r)])","current.map(r=>[marker(r),markerLabel(r)+' — '+r.measure])")
+    html=html.replace("markerLabel(current.find(r=>marker(r)===m))","markerLabel(current.find(r=>marker(r)===m))+' — '+current.find(r=>marker(r)===m).measure")
+    html=html.replace("N: ${a.n_individuals??'—'}","N indivíduos: ${a.n_individuals??'—'} · AN: ${a.n_alleles??'—'} · AC: ${a.allele_count??'—'}")
+    html=html.replace("N: ${b.n_individuals??'—'}","N indivíduos: ${b.n_individuals??'—'} · AN: ${b.n_alleles??'—'} · AC: ${b.allele_count??'—'}")
+    html=html.replace("<th>N</th><th>Período</th>","<th>N indivíduos / AN / AC</th><th>Período</th>")
+    html=html.replace("<td>${r.n_individuals??'—'}</td><td>${esc(r.sample_period)}</td>","<td>${r.n_individuals??'—'} / ${r.n_alleles??'—'} / ${r.allele_count??'—'}</td><td>${esc(r.sample_period)}</td>")
+    html=html.replace("input_sha256:snapshot.input_sha256,a,b","input_sha256:snapshot.input_sha256,ingestion:snapshot.ingestion,a,b")
+    html=html.replace("SHA-256 da matriz de origem: '+snapshot.input_sha256","SHA-256 da matriz de origem: '+snapshot.input_sha256+' · SHA-256 das respostas 1KG: '+(snapshot.ingestion.raw_sha256||'—')")
     html=html.replace("current.filter(r=>r.id<=76).length","current.filter(r=>r.id<=76||r.id>=1000).length").replace("Frequências conferidas","Registros verificados (curadoria / automação)")
     status=("Ingestão automática validada: "+batch["retrieved_at"] if batch else "Ingestão automática ainda sem snapshot validado.")
-    links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
+    links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
     html=html.replace("</header>",'<p>'+status+' · 83 registros curados preservados. '+str(len(records)-83)+' novos registros.</p>'+links+'</header>',1)
     (site/"index.html").write_text(html,encoding="utf-8")
     assert len(parse_base(html)["records"])==len(records)

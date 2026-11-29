@@ -28,6 +28,8 @@ jobs:
           else
             python3 pipeline.py
           fi
+      - name: Auditoria independente de aceitação
+        run: python3 audit_release.py
       - name: Versionar snapshot validado
         if: github.event_name != 'push'
         run: |
@@ -39,6 +41,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-manifest
+          path: site/manifest.json
+          retention-days: 7
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -49,3 +56,17 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-public:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: audit-manifest
+          path: site
+      - name: Verificar HTTP e SHA-256 da publicação
+        run: python3 audit_release.py https://mesquita1991.github.io/observatorio-diversidade-evolutiva-humana/
