@@ -11,3 +11,6 @@ Site: https://mesquita1991.github.io/observatorio-diversidade-evolutiva-humana/
 - Fontes: https://www.internationalgenome.org/data-portal/data-collection/phase3 ; https://rest.ensembl.org/documentation/info/variation_id ; https://doi.org/10.1038/nature15393
 - A fase 3 é uma coleção histórica fixa; atualização semanal verifica mudanças na distribuição/anotação da API, não significa nova amostragem.
 - Âncoras geográficas ilustrativas; sem dados individuais. Não confundir população amostral com raça.
+
+## Correção de ingestão
+A Ensembl REST usa `allele_count`. Zero derivado só é aceito em locus autossômico, com alelo alvo confirmado na montagem e em outra população da fase 3, soma de frequências igual a 1 e contagens totalizando 2N do painel. Caso contrário, o pipeline falha sem substituir o snapshot. Ver https://rest.ensembl.org/documentation/info/variation_id .

@@ -31,6 +31,12 @@ POPS={
 "ITU":("Indian Telugu in the UK","Sul da Ásia",-.1,51.5),
 "PJL":("Punjabi in Lahore","Sul da Ásia",74.3,31.5),
 "STU":("Sri Lankan Tamil in the UK","Sul da Ásia",-.1,51.5)}
+# Phase 3 panel sizes, 2504 individuals (autosomal diploid loci only).
+# https://www.ensembl.org/info/genome/variation/species/populations.html
+PANEL_N={"ACB":96,"ASW":61,"ESN":99,"GWD":113,"LWK":99,"MSL":85,"YRI":108,
+"CLM":94,"MXL":64,"PEL":85,"PUR":104,"CDX":93,"CHB":103,"CHS":105,"JPT":104,"KHV":99,
+"CEU":99,"FIN":99,"GBR":91,"IBS":107,"TSI":107,"BEB":86,"GIH":103,"ITU":102,"PJL":96,"STU":102}
+assert sum(PANEL_N.values())==2504 and set(PANEL_N)==set(POPS)
 def dump(path,obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 def fetch(path):
@@ -56,22 +62,27 @@ def normalize(payload,target):
         a=x["allele"].upper()
         f=float(x["frequency"])
         if not math.isfinite(f) or not 0<=f<=1: raise ValueError("invalid frequency")
-        n=x.get("count")
+        n=x.get("allele_count",x.get("count"))
+        if "allele_count" in x and "count" in x and x["allele_count"]!=x["count"]: raise ValueError("conflicting count fields")
         if n is not None and (type(n) is not int or n<0): raise ValueError("invalid count")
         pair=(f,n)
         if a in grouped[p] and grouped[p][a]!=pair: raise ValueError("conflicting duplicate")
         grouped[p][a]=pair
+    if not any(target in a for a in grouped.values()): raise ValueError("target absent from all Phase 3 populations; check allele orientation")
     result={}
     for p,alleles in grouped.items():
         if not alleles or abs(sum(f for f,n in alleles.values())-1)>.002: raise ValueError("incomplete allele set: "+p)
-        if target not in alleles:
-            # Absence is not a reported zero: fail closed rather than fabricate.
-            raise ValueError("target allele not explicitly reported: "+p)
         den=sum(n for f,n in alleles.values()) if all(n is not None for f,n in alleles.values()) else None
         if den is not None:
-            if den<=0: raise ValueError("invalid denominator")
-            if any(abs(f-n/den)>.002 for f,n in alleles.values()): raise ValueError("count/frequency mismatch")
-        f,n=alleles[target]
+            if den<=0 or den>2*PANEL_N[p]: raise ValueError("invalid denominator: "+p)
+            if any(abs(f-n/den)>.002 for f,n in alleles.values()): raise ValueError("count/frequency mismatch: "+p)
+        derived=target not in alleles
+        if derived:
+            if den!=2*PANEL_N[p] or abs(sum(f for f,n in alleles.values())-1)>1e-6:
+                raise ValueError("target absent without complete diploid allele counts: "+p)
+            f,n=0.0,0
+        else:
+            f,n=alleles[target]
         result[p]=(f,den,n)
     return result
 def parse_base(html):
@@ -123,13 +134,17 @@ def build(cached=False):
             target=ref["allele"]
             payload=batch["payloads"][rs]
             if payload.get("name")!=rs: raise ValueError("rsID mismatch")
+            mappings=payload.get("mappings",[])
+            if not any(str(m.get("seq_region_name","")) in {str(c) for c in range(1,23)} and m.get("strand")==1 and target in m.get("allele_string","").split("/") for m in mappings):
+                raise ValueError("target not confirmed in forward autosomal mapping: "+rs)
             freq=normalize(payload,target)
+            reported={x["population"][len(PREFIX):] for x in payload["populations"] if x["population"].startswith(PREFIX) and x["allele"].upper()==target}
             url=HOST+"/variation/human/"+rs+"?pops=1;content-type=application/json"
             sources.append({"URL":url,"Referência":"Ensembl REST / 1000 Genomas fase 3: "+rs,"Ano":batch["retrieved_at"][:4],"Uso / localizador":"Frequências agregadas; coleta "+batch["retrieved_at"],"Status":"Validada automaticamente"})
             for j,p in enumerate(sorted(POPS)):
                 f,den,count=freq[p]
                 name,region,lon,lat=POPS[p]
-                records.append(dict(ref,id=1000+i*100+j,population_code="1KG-"+p,population=name,region=region,longitude=lon,latitude=lat,geo_precision="Âncora ilustrativa da população amostral, não local individual",frequency=f,measure="Frequência alélica Ensembl 1KG fase 3",n_individuals=None,n_alleles=den,allele_count=count,ci_low=None,ci_high=None,selection_s=None,source_url=url,locator=PREFIX+p,phenotype="Consultar estudo curado do marcador; não inferido pela API",selection="Não avaliada nesta ingestão",evolution_period="Não avaliado nesta ingestão",note="Alelo como reportado pela Ensembl. N por locus somente se contagens completas.",verification="Validada automaticamente (estrutura e consistência)",n_basis="Contagem alélica reportada; N de indivíduos não inferido",sample_period="Contemporâneo",bp_old=None,bp_young=None,time_order=None))
+                records.append(dict(ref,id=1000+i*100+j,population_code="1KG-"+p,population=name,region=region,longitude=lon,latitude=lat,geo_precision="Âncora ilustrativa da população amostral, não local individual",frequency=f,measure="Frequência alélica Ensembl 1KG fase 3",n_individuals=None,n_alleles=den,allele_count=count,ci_low=None,ci_high=None,selection_s=None,source_url=url,locator=PREFIX+p,phenotype="Consultar estudo curado do marcador; não inferido pela API",selection="Não avaliada nesta ingestão",evolution_period="Não avaliado nesta ingestão",note=("Zero derivado de contagens completas (2N); alelo omitido pela API." if p not in reported else "Alelo reportado pela Ensembl. N por locus somente se contagens completas."),verification="Validada automaticamente (estrutura e consistência)",n_basis="Contagem alélica reportada; N de indivíduos não inferido",sample_period="Contemporâneo",bp_old=None,bp_young=None,time_order=None))
         assert len(records)==83+9*26
     assert len({r["id"] for r in records})==len(records)
     snap.update(version="2.0.0",records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None})
