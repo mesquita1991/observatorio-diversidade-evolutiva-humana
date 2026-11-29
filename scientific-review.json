@@ -1,0 +1,97 @@
+{
+  "review_date": "2026-11-29",
+  "method": "Conferência do texto original de Kenny et al. (2012) e da tabela 1 de Tishkoff et al. (2007); não constitui replicação dos estudos.",
+  "records": [
+    {
+      "id": 77,
+      "frequency": 0.26,
+      "n_individuals": 918,
+      "selection_s": null,
+      "s_ci_low": null,
+      "s_ci_high": null,
+      "age_years": null,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3481182/",
+      "locator": "Texto principal; R93C",
+      "denominator_note": "N genotipado; AC/AN não recuperados",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 78,
+      "frequency": 0.18,
+      "n_individuals": 64,
+      "selection_s": 0.07,
+      "s_ci_low": 0.022,
+      "s_ci_high": 0.142,
+      "age_years": 2966,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 79,
+      "frequency": 0.316,
+      "n_individuals": 128,
+      "selection_s": 0.035,
+      "s_ci_low": 0.008,
+      "s_ci_high": 0.08,
+      "age_years": 6925,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 80,
+      "frequency": 0.449,
+      "n_individuals": 99,
+      "selection_s": 0.053,
+      "s_ci_low": 0.018,
+      "s_ci_high": 0.13,
+      "age_years": 5956,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 81,
+      "frequency": 0.394,
+      "n_individuals": 47,
+      "selection_s": 0.07,
+      "s_ci_low": 0.023,
+      "s_ci_high": 0.143,
+      "age_years": 3757,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 82,
+      "frequency": 0.23,
+      "n_individuals": 61,
+      "selection_s": 0.077,
+      "s_ci_low": 0.026,
+      "s_ci_high": 0.142,
+      "age_years": 2778,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    },
+    {
+      "id": 83,
+      "frequency": 0.129,
+      "n_individuals": 18,
+      "selection_s": 0.043,
+      "s_ci_low": 0.005,
+      "s_ci_high": 0.132,
+      "age_years": 5717,
+      "source": "https://doi.org/10.1038/ng1946",
+      "locator": "Tabela 1, modelo dominante",
+      "denominator_note": "N publicado para análise de haplótipos; não converter em AN",
+      "status": "Conferido na publicação"
+    }
+  ]
+}

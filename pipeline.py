@@ -146,19 +146,38 @@ def build(cached=False):
                 name,region,lon,lat=POPS[p]
                 records.append(dict(ref,id=1000+i*100+j,population_code="1KG-"+p,population=name,region=region,longitude=lon,latitude=lat,geo_precision="Âncora ilustrativa da população amostral, não local individual",frequency=f,measure="Frequência alélica Ensembl 1KG fase 3",n_individuals=None,n_alleles=den,allele_count=count,ci_low=None,ci_high=None,selection_s=None,source_url=url,locator=PREFIX+p,phenotype="Consultar estudo curado do marcador; não inferido pela API",selection="Não avaliada nesta ingestão",evolution_period="Não avaliado nesta ingestão",note=("Zero derivado de contagens completas (2N); alelo omitido pela API." if p not in reported else "Alelo reportado pela Ensembl. N por locus somente se contagens completas."),verification="Validada automaticamente (estrutura e consistência)",n_basis="Contagem alélica reportada; N de indivíduos não inferido",sample_period="Contemporâneo",bp_old=None,bp_young=None,time_order=None))
         assert len(records)==83+9*26
+    review=json.loads((BASE/"scientific-review.json").read_text(encoding="utf-8"))
+    reviews={r["id"]:r for r in review["records"]}
+    assert set(reviews)==set(range(77,84))
+    groups={"AFR":"ACB ASW ESN GWD LWK MSL YRI","AMR":"CLM MXL PEL PUR","EAS":"CDX CHB CHS JPT KHV","EUR":"CEU FIN GBR IBS TSI","SAS":"BEB GIH ITU PJL STU"}
+    membership={p:g for g,ps in groups.items() for p in ps.split()}
+    for r in records:
+        code=r["population_code"]
+        rev=reviews.get(r["id"])
+        if rev:
+            assert all(r[k]==rev[k] for k in ("frequency","n_individuals","selection_s"))
+            if rev["age_years"] is not None: assert format(rev["age_years"],",").replace(",",".") in r["evolution_period"]
+            assert r["n_alleles"] is None and r["allele_count"] is None
+        r["review_status"]="Conferido na publicação" if r["id"]<1000 else "Reconciliado com dados brutos Ensembl"
+        r["review_source"]=rev["source"] if rev else r["source_url"]
+        r["selection_s_ci_low"]=rev["s_ci_low"] if rev else None
+        r["selection_s_ci_high"]=rev["s_ci_high"] if rev else None
+        r["sample_scope"]="1KG superpopulação (sobreposta)" if code in groups else ("1KG população constituinte" if code.startswith("1KG-") else "Estudo curado externo")
+        r["panel_group"]=code if code in groups else membership.get(code.removeprefix("1KG-"))
     assert len({r["id"] for r in records})==len(records)
-    snap.update(version="2.0.1",records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
+    snap.update(version="2.0.2",scientific_review=review,records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
     site=BASE/"site"
     if site.exists(): shutil.rmtree(site)
     site.mkdir()
     database(site/"observatorio.sqlite",records,sources)
     dump(site/"snapshot.json",snap)
+    dump(site/"scientific-review.json",review)
     with (site/"observacoes.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
     if batch: dump(site/"raw-1000genomas.json",batch)
     new_json=json.dumps(snap,ensure_ascii=False).replace("</","<\\/")
     html=original.replace("const snapshot="+original.split("const snapshot=",1)[1].split(";const world=",1)[0]+";const world=","const snapshot="+new_json+";const world=",1)
-    html=html.replace("V1.0","V2.0.1").replace("v1.0","v2.0.1")
+    html=html.replace("V1.0","V2.0.2").replace("v1.0","v2.0.2")
     html=html.replace("new Set(current.map(marker)).size,'Marcadores'","new Set(current.map(r=>[r.gene,r.variant,r.allele].join('|'))).size,'Marcadores'")
     html=html.replace("current.map(r=>[marker(r),markerLabel(r)])","current.map(r=>[marker(r),markerLabel(r)+' — '+r.measure])")
     html=html.replace("markerLabel(current.find(r=>marker(r)===m))","markerLabel(current.find(r=>marker(r)===m))+' — '+current.find(r=>marker(r)===m).measure")
@@ -169,8 +188,25 @@ def build(cached=False):
     html=html.replace("input_sha256:snapshot.input_sha256,a,b","input_sha256:snapshot.input_sha256,ingestion:snapshot.ingestion,a,b")
     html=html.replace("SHA-256 da matriz de origem: '+snapshot.input_sha256","SHA-256 da matriz de origem: '+snapshot.input_sha256+' · SHA-256 das respostas 1KG: '+(snapshot.ingestion.raw_sha256||'—')")
     html=html.replace("current.filter(r=>r.id<=76).length","current.filter(r=>r.id<=76||r.id>=1000).length").replace("Frequências conferidas","Registros verificados (curadoria / automação)")
+    html=html.replace("current.filter(r=>r.id<=76||r.id>=1000).length","current.filter(r=>r.review_status).length")
+    html=html.replace("['verification','Verificação']","['review_status','Verificação atual'],['sample_scope','Escopo amostral'],['panel_group','Superpopulação 1KG']")
+    html=html.replace("uniq(all,k).map(v=>","uniq(all,k).filter(v=>v!=null).map(v=>")
+    html=html.replace("['source_url','Fonte científica']","['source_url','Fonte científica']")
+    html=html.replace("Sete registros foram preservados da matriz, com revisão independente pendente.","Os sete registros restantes foram conferidos em Kenny et al. (2012) e Tishkoff et al. (2007). As 83 frequências curadas estão conferidas; os 234 registros automáticos foram reconciliados. O campo verification preserva o histórico original; review_status é o estado atual.")
+    html=html.replace("N individuais não são somados entre loci.","Observações não são indivíduos. As cinco superpopulações 1KG sobrepõem-se às 26 populações constituintes. Não somar AC, AN ou N entre esses níveis nem entre loci.")
+    html=html.replace("Comparação reproduzível</h2>","Comparação reproduzível</h2><p class='notice'>Comparações descritivas somente entre mesmo marcador, alelo, medida e fonte. Populações amostrais não são raças nem estimativas nacionais. Não agregar superpopulações com constituintes.</p>")
+    html=html.replace("marker(r)===marker(a)&&r.id!==a.id","marker(r)===marker(a)&&r.source_url===a.source_url&&r.sample_scope===a.sample_scope&&r.id!==a.id")
+    html=html.replace("Observação B (mesmo marcador e medida)","Observação B (mesmo marcador, medida, fonte e escopo)")
+    html=html.replace("Sem testes inferenciais quando denominadores e desenho amostral não são confirmados.","Sem testes inferenciais; sobreposição ou independência amostral não presumida.")
+    html=html.replace("<main>","<main id='conteudo' tabindex='-1'>").replace("</style><header>","</style><a class='skip' href='#conteudo'>Ir ao conteúdo</a><header>")
+    html=html.replace("<nav>","<nav aria-label='Navegação principal'>")
+    html=html.replace('class="scroll" id="heat"','class="scroll" id="heat" tabindex="0" role="region" aria-label="Matriz de frequências"').replace('class="scroll" id="records"','class="scroll" id="records" tabindex="0" role="region" aria-label="Tabela de observações"')
+    html=html.replace('<section class="metrics" id="metrics" aria-live="polite">','<section class="metrics" id="metrics" aria-label="Indicadores" aria-live="polite">')
+    html=html.replace("</style>",".skip{position:absolute;left:12px;top:-100px;background:white;color:#17373c;padding:12px;z-index:99}.skip:focus{top:12px}header a{color:#d2ffff;text-decoration:underline}.grid>*{min-width:0}.scroll{max-width:100%}.filters>*{min-width:0}select{max-width:100%}summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #126d72;outline-offset:3px}@media(max-width:750px){.grid{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.filters{grid-template-columns:minmax(0,1fr)}} </style>",1)
+    html=html.replace("a[0].frequency>.65?'white':'#17373c'","a[0].frequency>.48?'white':'#17373c'")
+    html=html.replace("r.frequency>.65?'white':'#193e43'","r.frequency>.48?'white':'#193e43'")
     status=("Ingestão automática validada: "+batch["retrieved_at"] if batch else "Ingestão automática ainda sem snapshot validado.")
-    links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
+    links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a> · <a href="scientific-review.json">Revisão bibliográfica</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
     html=html.replace("</header>",'<p>'+status+' · 83 registros curados preservados. '+str(len(records)-83)+' novos registros.</p>'+links+'</header>',1)
     (site/"index.html").write_text(html,encoding="utf-8")
     assert len(parse_base(html)["records"])==len(records)

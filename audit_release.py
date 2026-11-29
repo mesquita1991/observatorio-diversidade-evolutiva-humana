@@ -10,13 +10,15 @@ def require(ok,msg):
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def audit():
     snap=json.loads((SITE/"snapshot.json").read_text())
-    raw=json.loads((SITE/"raw-1000genomas.json").read_text())
+    raw=json.loads((SITE/"raw-1000genomas.json","scientific-review.json").read_text())
     base=parse_base((ROOT/"curated.html").read_text())["records"]
     records=snap["records"]
     old=[r for r in records if r["id"]<1000]
     new=[r for r in records if r["id"]>=1000]
     require(len(base)==len(old)==83 and all({k:r[k] for k in b}==b for r,b in zip(old,base)),"curated records changed")
     seed={r["variant"]:r["allele"] for r in base[:72]}
+    require(snap["scientific_review"]==json.loads((SITE/"scientific-review.json").read_text()),"scientific review artifact mismatch")
+    require(len(snap["scientific_review"]["records"])==7 and all(r["review_status"] for r in records),"scientific review coverage")
     require(len(records)==317 and len(new)==234 and len(seed)==9,"coverage")
     require(len({r["id"] for r in records})==317,"duplicate ids")
     lookup={(r["variant"],r["population_code"]):r for r in new}
