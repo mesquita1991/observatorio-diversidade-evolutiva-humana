@@ -1,2 +1,13 @@
-# observatorio-diversidade-evolutiva-humana
-Observatório científico de diversidade evolutiva humana, genética populacional e paleogenômica.
+# Observatório da Diversidade Evolutiva Humana
+
+Site: https://mesquita1991.github.io/observatorio-diversidade-evolutiva-humana/
+
+- Base curada original preservada integralmente em curated.html (83 observações).
+- Ingestão semanal (segunda 08:37 UTC) e manual via GitHub Actions; nove rsIDs selecionados, 26 populações Phase 3.
+- Dados agregados da Ensembl REST, separados de frequências publicadas e séries paleogenômicas. Não são prevalências fenotípicas nem estimativas nacionais.
+- Validação de completude, duplicatas conflitantes, soma de frequências, denominadores e integridade SQLite. Falha impede nova publicação. Não inferimos N de indivíduos ou zeros ausentes.
+- Respostas originais armazenadas no snapshot versionado; CSV, JSON, SQLite e HTML publicados no mesmo build.
+- Execução local: python3 -m unittest discover -s tests; python3 pipeline.py --cached (base original ou último snapshot); python3 pipeline.py (rede necessária).
+- Fontes: https://www.internationalgenome.org/data-portal/data-collection/phase3 ; https://rest.ensembl.org/documentation/info/variation_id ; https://doi.org/10.1038/nature15393
+- A fase 3 é uma coleção histórica fixa; atualização semanal verifica mudanças na distribuição/anotação da API, não significa nova amostragem.
+- Âncoras geográficas ilustrativas; sem dados individuais. Não confundir população amostral com raça.
