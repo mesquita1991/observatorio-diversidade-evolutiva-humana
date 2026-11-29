@@ -31,6 +31,12 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[360,800]]){
  assert.ok(report.text.includes('Diferença B − A:')&&report.text.includes('SHA-256')&&report.html.includes('Apêndice de rastreabilidade'));
  await page.click('[data-report-mode="comparison"]');
  assert.equal(await page.locator('#reportmode').inputValue(),'comparison');
+ await page.click('#report-refresh');
+ assert.equal(await page.locator('#report-detail').getAttribute('open'),'');
+ assert.ok((await page.locator('#report-preview').innerText()).includes('Apêndice de rastreabilidade'));
+ await page.evaluate(()=>{window.print=()=>{if(!document.body.classList.contains('printing-report')||!document.getElementById('report-detail').open)throw Error('print not prepared');window.printChecked=true;};});
+ await page.click('#report-print');assert.equal(await page.evaluate(()=>window.printChecked),true);
+ await page.locator('#report-detail summary').click();
  const event=page.waitForEvent('download');
  await page.click('#report-txt');
  assert.equal((await event).suggestedFilename(),'relatorio-comparison.txt');

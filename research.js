@@ -40,7 +40,7 @@ const reportCSS='body{font:11pt/1.45 system-ui,sans-serif;color:#172b30;backgrou
 function refreshReport(){
  const r=makeReport($('reportmode').value);
  $('report-status').textContent=r.summary.observations+' observações no relatório · '+r.summary.markers+' marcadores · '+r.summary.populations+' recortes';
- $('report-preview').innerHTML=r.html;
+ if($('report-detail').open)$('report-preview').innerHTML=r.html;else $('report-preview').replaceChildren();
  return r;
 }
 function preset(name){
@@ -59,11 +59,12 @@ function linkToResearch(){
  if($('mapmarker').value)url.searchParams.set('map',$('mapmarker').value);
  if($('a').value)url.searchParams.set('a',$('a').value);
  if($('b').value)url.searchParams.set('b',$('b').value);
- url.hash='explorar';return url.href;
+ url.searchParams.set('versao',snapshot.version);if(snapshot.ingestion?.raw_sha256)url.searchParams.set('snapshot',snapshot.ingestion.raw_sha256);url.hash='explorar';return url.href;
 }
 async function copyResearch(text){try{await navigator.clipboard.writeText(text);$('report-feedback').textContent='Copiado.';}catch{ $('report-feedback').textContent='Cópia automática indisponível. Use o campo abaixo.';$('report-copyfallback').hidden=false;$('report-copyfallback').value=text;$('report-copyfallback').focus();$('report-copyfallback').select();}}
 function restoreResearch(){
  const p=new URLSearchParams(location.search);
+ if((p.has('snapshot')&&p.get('snapshot')!==snapshot.ingestion?.raw_sha256)||(p.has('versao')&&p.get('versao')!==snapshot.version))$('report-feedback').textContent='A versão ou coleta atual difere daquela do link; o recorte foi reaplicado aos dados atuais.';
  for(const [k] of filterDefs){const v=p.get(k);if(v&&Array.from($('f_'+k).options).some(o=>o.value===v))$('f_'+k).value=v;}
  for(const k of ['minfreq','maxfreq','minn','query'])if(p.has(k))$(k).value=p.get(k);
  render();
@@ -72,12 +73,13 @@ function restoreResearch(){
 }
 $('reportmode').innerHTML=reportModes.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('');
 $('reportmode').onchange=refreshReport;
-$('report-refresh').onclick=refreshReport;
+$('report-refresh').onclick=()=>{$('report-detail').open=true;refreshReport();};
+$('report-detail').addEventListener('toggle',()=>{if($('report-detail').open)refreshReport();});
 $('report-txt').onclick=()=>dl('relatorio-'+$('reportmode').value+'.txt',refreshReport().text,'text/plain;charset=utf-8');
 $('report-html').onclick=()=>dl('relatorio-'+$('reportmode').value+'.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório de pesquisa</title><style>'+reportCSS+'</style><main>'+refreshReport().html+'</main></html>','text/html;charset=utf-8');
 $('report-copy').onclick=()=>copyResearch(refreshReport().text);
 $('report-share').onclick=()=>copyResearch(linkToResearch());
-$('report-print').onclick=()=>{refreshReport();document.body.classList.add('printing-report');try{window.print();}finally{document.body.classList.remove('printing-report');}};
+$('report-print').onclick=()=>{const open=$('report-detail').open;$('report-detail').open=true;refreshReport();document.body.classList.add('printing-report');try{window.print();}finally{document.body.classList.remove('printing-report');$('report-detail').open=open;}};
 document.querySelectorAll('[data-research-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.researchPreset));
 document.querySelectorAll('[data-report-mode]').forEach(b=>b.onclick=()=>{$('reportmode').value=b.dataset.reportMode;refreshReport();$('relatorio').scrollIntoView({block:'start'});$('reportmode').focus({preventScroll:true});});
 $('filters').addEventListener('input',refreshReport);
