@@ -165,7 +165,7 @@ def build(cached=False):
         r["sample_scope"]="1KG superpopulação (sobreposta)" if code in groups else ("1KG população constituinte" if code.startswith("1KG-") else "Estudo curado externo")
         r["panel_group"]=code if code in groups else membership.get(code.removeprefix("1KG-"))
     assert len({r["id"] for r in records})==len(records)
-    snap.update(version="2.3.0",scientific_review=review,records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
+    snap.update(version="3.0.0",scientific_review=review,records=records,sources=sources,ingestion={"status":"validated" if batch else "not yet collected","retrieved_at":batch["retrieved_at"] if batch else None,"ensembl_release":batch["ensembl_release"] if batch else None,"raw_sha256":hashlib.sha256((json.dumps(batch,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest() if batch else None})
     site=BASE/"site"
     if site.exists(): shutil.rmtree(site)
     site.mkdir()
@@ -177,7 +177,7 @@ def build(cached=False):
     if batch: dump(site/"raw-1000genomas.json",batch)
     new_json=json.dumps(snap,ensure_ascii=False).replace("</","<\\/")
     html=original.replace("const snapshot="+original.split("const snapshot=",1)[1].split(";const world=",1)[0]+";const world=","const snapshot="+new_json+";const world=",1)
-    html=html.replace("V1.0","V2.3.0").replace("v1.0","v2.3.0")
+    html=html.replace("V1.0","V3.0.0").replace("v1.0","v3.0.0")
     html=html.replace("new Set(current.map(marker)).size,'Marcadores'","new Set(current.map(r=>[r.gene,r.variant,r.allele].join('|'))).size,'Marcadores'")
     html=html.replace("current.map(r=>[marker(r),markerLabel(r)])","current.map(r=>[marker(r),markerLabel(r)+' — '+r.measure])")
     html=html.replace("markerLabel(current.find(r=>marker(r)===m))","markerLabel(current.find(r=>marker(r)===m))+' — '+current.find(r=>marker(r)===m).measure")
@@ -227,6 +227,15 @@ def build(cached=False):
     html=html.replace('<section class="card" id="explorar">',layout["education"]+'<section class="card" id="explorar">',1)
     html=html.replace('</script></html>',(BASE/"education.js").read_text(encoding="utf-8")+'\n</script></html>',1)
     assert 'id="reportmode"' in html and 'function makeReport' in html and 'function plainNarrative' in html and 'function eduQuestions' in html
+    course=json.loads((BASE/"academy-course.json").read_text(encoding="utf-8"))
+    assert len(course)==16 and sum(len(u["questions"]) for u in course)==48
+    html=html.replace('<a href="#aprender">Aprender</a>','<a href="#academia">Academia</a><a href="#aprender">Aprender</a>')
+    html=html.replace('<section class="card" id="explorar">',layout["academy"]+'<section class="card" id="explorar">',1)
+    html=html.replace('<script>const snapshot=','<script id="academy-data" type="application/json">'+json.dumps(course,ensure_ascii=False).replace("<","\\u003c")+'</script><script>const snapshot=',1)
+    if 'id="academy-data"' not in html:
+        html=html.replace('<script>\nconst snapshot=','<script id="academy-data" type="application/json">'+json.dumps(course,ensure_ascii=False).replace("<","\\u003c")+'</script><script>\nconst snapshot=',1)
+    assert 'id="academy-data"' in html
+    html=html.replace('</script></html>',(BASE/"academy.js").read_text(encoding="utf-8")+'\n</script></html>',1)
     status=("Ingestão automática validada: "+batch["retrieved_at"] if batch else "Ingestão automática ainda sem snapshot validado.")
     links='<p><a href="snapshot.json">JSON</a> · <a href="observacoes.csv">CSV</a> · <a href="observatorio.sqlite">SQLite</a> · <a href="manifest.json">Manifesto de auditoria</a> · <a href="scientific-review.json">Revisão bibliográfica</a>'+(' · <a href="raw-1000genomas.json">Respostas originais</a>' if batch else '')+'</p>'
     html=html.replace("</header>",'<p>'+status+' · 83 registros curados preservados. '+str(len(records)-83)+' novos registros.</p>'+links+'</header>',1)

@@ -1,0 +1,690 @@
+[
+  {
+    "id": 1,
+    "title": "O que é DNA",
+    "lesson": "O DNA é uma molécula que guarda instruções hereditárias. Sua sequência é formada por quatro letras químicas: A, C, G e T. A ordem importa. Em geral, as duas fitas se emparelham A com T e C com G. Uma diferença na sequência pode ou não alterar o funcionamento do corpo.",
+    "task": "Observe uma letra escolhida no filtro Alelo. Ela representa uma versão em um local do DNA, não uma pessoa.",
+    "preset": "all",
+    "source": "https://www.genome.gov/genetics-glossary",
+    "questions": [
+      {
+        "id": "1-1",
+        "prompt": "Qual molécula guarda as instruções hereditárias?",
+        "choices": [
+          "DNA",
+          "Água",
+          "Glicose"
+        ],
+        "correct": 0,
+        "why": "O DNA é uma molécula que guarda instruções hereditárias. Sua sequência é formada por quatro letras químicas: A, C, G e T. A ordem importa. Em geral, as duas fitas se emparelham A com T e C com G. Uma diferença na sequência pode ou não alterar o funcionamento do corpo."
+      },
+      {
+        "id": "1-2",
+        "prompt": "Qual letra se emparelha com A no DNA?",
+        "choices": [
+          "T",
+          "C",
+          "G"
+        ],
+        "correct": 0,
+        "why": "O DNA é uma molécula que guarda instruções hereditárias. Sua sequência é formada por quatro letras químicas: A, C, G e T. A ordem importa. Em geral, as duas fitas se emparelham A com T e C com G. Uma diferença na sequência pode ou não alterar o funcionamento do corpo."
+      },
+      {
+        "id": "1-3",
+        "prompt": "Uma mudança de letra sempre muda a aparência?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Apenas em adultos"
+        ],
+        "correct": 0,
+        "why": "O DNA é uma molécula que guarda instruções hereditárias. Sua sequência é formada por quatro letras químicas: A, C, G e T. A ordem importa. Em geral, as duas fitas se emparelham A com T e C com G. Uma diferença na sequência pode ou não alterar o funcionamento do corpo."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Genes e hereditariedade",
+    "lesson": "Genes são trechos de DNA que contêm instruções para moléculas funcionais. Em muitos locais autossômicos, recebemos uma cópia de cada progenitor. Características complexas dependem de muitos genes e do ambiente. Uma versão dominante não é necessariamente mais frequente.",
+    "task": "Use o laboratório de cruzamento de um gene fictício; o resultado não prevê aparência humana.",
+    "preset": "all",
+    "source": "https://www.genome.gov/genetics-glossary",
+    "questions": [
+      {
+        "id": "2-1",
+        "prompt": "Em muitos locais autossômicos, quantas cópias herdamos?",
+        "choices": [
+          "Duas",
+          "Uma",
+          "Quatro"
+        ],
+        "correct": 0,
+        "why": "Genes são trechos de DNA que contêm instruções para moléculas funcionais. Em muitos locais autossômicos, recebemos uma cópia de cada progenitor. Características complexas dependem de muitos genes e do ambiente. Uma versão dominante não é necessariamente mais frequente."
+      },
+      {
+        "id": "2-2",
+        "prompt": "Dominante quer dizer mais comum?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Sempre em 50%"
+        ],
+        "correct": 0,
+        "why": "Genes são trechos de DNA que contêm instruções para moléculas funcionais. Em muitos locais autossômicos, recebemos uma cópia de cada progenitor. Características complexas dependem de muitos genes e do ambiente. Uma versão dominante não é necessariamente mais frequente."
+      },
+      {
+        "id": "2-3",
+        "prompt": "Uma característica complexa depende de quê?",
+        "choices": [
+          "Muitos fatores hereditários e ambientais",
+          "Um único gene sempre",
+          "Apenas nacionalidade"
+        ],
+        "correct": 0,
+        "why": "Genes são trechos de DNA que contêm instruções para moléculas funcionais. Em muitos locais autossômicos, recebemos uma cópia de cada progenitor. Características complexas dependem de muitos genes e do ambiente. Uma versão dominante não é necessariamente mais frequente."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Cromossomos",
+    "lesson": "Cromossomos organizam o DNA. A maioria das células nucleadas humanas tem 46, em 23 pares. Óvulos e espermatozoides geralmente têm 23. Há exceções biológicas; o número não é uma medida de valor ou capacidade.",
+    "task": "Confira que os nove marcadores automatizados ficam em cromossomos não sexuais.",
+    "preset": "1kg",
+    "source": "https://www.genome.gov/genetics-glossary",
+    "questions": [
+      {
+        "id": "3-1",
+        "prompt": "Quantos cromossomos há geralmente numa célula somática nucleada humana?",
+        "choices": [
+          "46",
+          "23",
+          "92"
+        ],
+        "correct": 0,
+        "why": "Cromossomos organizam o DNA. A maioria das células nucleadas humanas tem 46, em 23 pares. Óvulos e espermatozoides geralmente têm 23. Há exceções biológicas; o número não é uma medida de valor ou capacidade."
+      },
+      {
+        "id": "3-2",
+        "prompt": "Quantos há geralmente num gameta humano?",
+        "choices": [
+          "23",
+          "46",
+          "12"
+        ],
+        "correct": 0,
+        "why": "Cromossomos organizam o DNA. A maioria das células nucleadas humanas tem 46, em 23 pares. Óvulos e espermatozoides geralmente têm 23. Há exceções biológicas; o número não é uma medida de valor ou capacidade."
+      },
+      {
+        "id": "3-3",
+        "prompt": "Um cromossomo contém o quê?",
+        "choices": [
+          "DNA organizado com proteínas",
+          "Apenas água",
+          "Um único gene sempre"
+        ],
+        "correct": 0,
+        "why": "Cromossomos organizam o DNA. A maioria das células nucleadas humanas tem 46, em 23 pares. Óvulos e espermatozoides geralmente têm 23. Há exceções biológicas; o número não é uma medida de valor ou capacidade."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Diferenças genéticas",
+    "lesson": "Uma variante é uma diferença na sequência de DNA. Um alelo é uma versão em um local. Um haplótipo é um conjunto de versões próximas que podem ser herdadas juntas. A frequência de alelos conta cópias, não pessoas.",
+    "task": "Compare o mesmo código e alelo entre os grupos do 1000 Genomas.",
+    "preset": "1kg",
+    "source": "https://www.internationalgenome.org/data-portal/data-collection/phase3",
+    "questions": [
+      {
+        "id": "4-1",
+        "prompt": "Uma frequência de alelo conta o quê?",
+        "choices": [
+          "Cópias examinadas",
+          "Pessoas com uma aparência",
+          "Países"
+        ],
+        "correct": 0,
+        "why": "Uma variante é uma diferença na sequência de DNA. Um alelo é uma versão em um local. Um haplótipo é um conjunto de versões próximas que podem ser herdadas juntas. A frequência de alelos conta cópias, não pessoas."
+      },
+      {
+        "id": "4-2",
+        "prompt": "Um haplótipo é o quê?",
+        "choices": [
+          "Conjunto de versões próximas",
+          "Uma raça",
+          "Um cromossomo extra"
+        ],
+        "correct": 0,
+        "why": "Uma variante é uma diferença na sequência de DNA. Um alelo é uma versão em um local. Um haplótipo é um conjunto de versões próximas que podem ser herdadas juntas. A frequência de alelos conta cópias, não pessoas."
+      },
+      {
+        "id": "4-3",
+        "prompt": "Uma variante é sempre uma doença?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Somente se rara"
+        ],
+        "correct": 0,
+        "why": "Uma variante é uma diferença na sequência de DNA. Um alelo é uma versão em um local. Um haplótipo é um conjunto de versões próximas que podem ser herdadas juntas. A frequência de alelos conta cópias, não pessoas."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Origem da diversidade humana",
+    "lesson": "Humanos modernos compartilham uma origem evolutiva africana. A diversidade acumulou-se ao longo do tempo por mutações, migrações, acaso e seleção. Populações não são caixas biológicas isoladas; existe continuidade e mistura entre elas.",
+    "task": "Explore os grupos e observe que frequências variam de um marcador para outro.",
+    "preset": "super",
+    "source": "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics",
+    "questions": [
+      {
+        "id": "5-1",
+        "prompt": "Qual afirmação é adequada?",
+        "choices": [
+          "Humanos modernos compartilham ancestralidade evolutiva",
+          "Cada cor de pele surgiu como espécie separada",
+          "Grupos nunca se misturam"
+        ],
+        "correct": 0,
+        "why": "Humanos modernos compartilham uma origem evolutiva africana. A diversidade acumulou-se ao longo do tempo por mutações, migrações, acaso e seleção. Populações não são caixas biológicas isoladas; existe continuidade e mistura entre elas."
+      },
+      {
+        "id": "5-2",
+        "prompt": "A diversidade muda por quais processos?",
+        "choices": [
+          "Mutação, migração, acaso e seleção",
+          "Apenas vontade individual",
+          "Somente clima"
+        ],
+        "correct": 0,
+        "why": "Humanos modernos compartilham uma origem evolutiva africana. A diversidade acumulou-se ao longo do tempo por mutações, migrações, acaso e seleção. Populações não são caixas biológicas isoladas; existe continuidade e mistura entre elas."
+      },
+      {
+        "id": "5-3",
+        "prompt": "Um marcador define uma raça biológica?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se for frequente"
+        ],
+        "correct": 0,
+        "why": "Humanos modernos compartilham uma origem evolutiva africana. A diversidade acumulou-se ao longo do tempo por mutações, migrações, acaso e seleção. Populações não são caixas biológicas isoladas; existe continuidade e mistura entre elas."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Ancestralidade",
+    "lesson": "Ancestralidade genética descreve relações com antepassados inferidas a partir de DNA e amostras de referência. Não é nacionalidade, identidade cultural ou uma classificação rígida por cor. Resultados dependem do painel usado.",
+    "task": "As cinco superpopulações incluem as 26 populações; compare níveis separados.",
+    "preset": "super",
+    "source": "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics",
+    "questions": [
+      {
+        "id": "6-1",
+        "prompt": "Ancestralidade é igual a nacionalidade?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Apenas na Europa"
+        ],
+        "correct": 0,
+        "why": "Ancestralidade genética descreve relações com antepassados inferidas a partir de DNA e amostras de referência. Não é nacionalidade, identidade cultural ou uma classificação rígida por cor. Resultados dependem do painel usado."
+      },
+      {
+        "id": "6-2",
+        "prompt": "Estimativas dependem de quê?",
+        "choices": [
+          "Amostras de referência e método",
+          "Apenas sobrenome",
+          "Cor dos olhos apenas"
+        ],
+        "correct": 0,
+        "why": "Ancestralidade genética descreve relações com antepassados inferidas a partir de DNA e amostras de referência. Não é nacionalidade, identidade cultural ou uma classificação rígida por cor. Resultados dependem do painel usado."
+      },
+      {
+        "id": "6-3",
+        "prompt": "Podemos somar grupos 1KG grandes e seus constituintes?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se arredondados"
+        ],
+        "correct": 0,
+        "why": "Ancestralidade genética descreve relações com antepassados inferidas a partir de DNA e amostras de referência. Não é nacionalidade, identidade cultural ou uma classificação rígida por cor. Resultados dependem do painel usado."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Mutações",
+    "lesson": "Uma mutação é uma mudança na sequência do DNA. Pode surgir na formação de células reprodutivas ou em outras células. Nem todas são prejudiciais; o efeito depende do contexto. Mudanças hereditárias fornecem matéria-prima para a evolução.",
+    "task": "Observe variantes de pigmentação; associação não implica que sejam mutações recentes.",
+    "preset": "pigment",
+    "source": "https://www.genome.gov/genetics-glossary",
+    "questions": [
+      {
+        "id": "7-1",
+        "prompt": "Toda mutação é prejudicial?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Somente em crianças"
+        ],
+        "correct": 0,
+        "why": "Uma mutação é uma mudança na sequência do DNA. Pode surgir na formação de células reprodutivas ou em outras células. Nem todas são prejudiciais; o efeito depende do contexto. Mudanças hereditárias fornecem matéria-prima para a evolução."
+      },
+      {
+        "id": "7-2",
+        "prompt": "Uma mudança em célula da pele é necessariamente herdada pelos filhos?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Apenas no verão"
+        ],
+        "correct": 0,
+        "why": "Uma mutação é uma mudança na sequência do DNA. Pode surgir na formação de células reprodutivas ou em outras células. Nem todas são prejudiciais; o efeito depende do contexto. Mudanças hereditárias fornecem matéria-prima para a evolução."
+      },
+      {
+        "id": "7-3",
+        "prompt": "Mutações fornecem o quê à evolução?",
+        "choices": [
+          "Novas diferenças genéticas",
+          "Objetivos conscientes",
+          "Provas de superioridade"
+        ],
+        "correct": 0,
+        "why": "Uma mutação é uma mudança na sequência do DNA. Pode surgir na formação de células reprodutivas ou em outras células. Nem todas são prejudiciais; o efeito depende do contexto. Mudanças hereditárias fornecem matéria-prima para a evolução."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Seleção natural",
+    "lesson": "Se diferenças hereditárias influenciam a reprodução em determinado ambiente, sua frequência pode mudar entre gerações. O acaso e as migrações também alteram frequências. Seleção não tem objetivo antecipado nem cria hierarquia entre pessoas.",
+    "task": "Use a simulação de seleção com duas versões fictícias. Ela ignora migração e acaso.",
+    "preset": "lactase",
+    "source": "https://doi.org/10.1038/ng1946",
+    "questions": [
+      {
+        "id": "8-1",
+        "prompt": "Seleção natural é uma escolha consciente?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Somente em humanos"
+        ],
+        "correct": 0,
+        "why": "Se diferenças hereditárias influenciam a reprodução em determinado ambiente, sua frequência pode mudar entre gerações. O acaso e as migrações também alteram frequências. Seleção não tem objetivo antecipado nem cria hierarquia entre pessoas."
+      },
+      {
+        "id": "8-2",
+        "prompt": "Uma diferença frequente demonstra seleção por si só?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se passar de 50%"
+        ],
+        "correct": 0,
+        "why": "Se diferenças hereditárias influenciam a reprodução em determinado ambiente, sua frequência pode mudar entre gerações. O acaso e as migrações também alteram frequências. Seleção não tem objetivo antecipado nem cria hierarquia entre pessoas."
+      },
+      {
+        "id": "8-3",
+        "prompt": "Uma vantagem depende de quê?",
+        "choices": [
+          "Ambiente e contexto",
+          "Valor moral da pessoa",
+          "País de nascimento"
+        ],
+        "correct": 0,
+        "why": "Se diferenças hereditárias influenciam a reprodução em determinado ambiente, sua frequência pode mudar entre gerações. O acaso e as migrações também alteram frequências. Seleção não tem objetivo antecipado nem cria hierarquia entre pessoas."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Migrações humanas",
+    "lesson": "Pessoas e grupos se deslocaram e tiveram descendentes ao longo de milhares de anos. Isso pode alterar a distribuição das versões do DNA. Um mapa atual de frequências não é uma reconstrução direta de rotas antigas.",
+    "task": "Explore o mapa 1KG e leia a localização ilustrativa de cada grupo.",
+    "preset": "1kg",
+    "source": "https://www.internationalgenome.org/data-portal/data-collection/phase3",
+    "questions": [
+      {
+        "id": "9-1",
+        "prompt": "Um mapa atual comprova uma rota antiga?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se for colorido"
+        ],
+        "correct": 0,
+        "why": "Pessoas e grupos se deslocaram e tiveram descendentes ao longo de milhares de anos. Isso pode alterar a distribuição das versões do DNA. Um mapa atual de frequências não é uma reconstrução direta de rotas antigas."
+      },
+      {
+        "id": "9-2",
+        "prompt": "Migração pode mudar frequências?",
+        "choices": [
+          "Sim",
+          "Não",
+          "Só quando há mutação"
+        ],
+        "correct": 0,
+        "why": "Pessoas e grupos se deslocaram e tiveram descendentes ao longo de milhares de anos. Isso pode alterar a distribuição das versões do DNA. Um mapa atual de frequências não é uma reconstrução direta de rotas antigas."
+      },
+      {
+        "id": "9-3",
+        "prompt": "Um ponto do mapa indica a origem exata de cada pessoa?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Em todos os casos"
+        ],
+        "correct": 0,
+        "why": "Pessoas e grupos se deslocaram e tiveram descendentes ao longo de milhares de anos. Isso pode alterar a distribuição das versões do DNA. Um mapa atual de frequências não é uma reconstrução direta de rotas antigas."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Pigmentação humana",
+    "lesson": "A melanina participa da cor da pele, olhos e cabelos. A pigmentação depende de diversas diferenças hereditárias e fatores como a exposição solar. A distribuição de variantes não mede diretamente a cor de pele de indivíduos.",
+    "task": "Compare SLC24A5; mantenha o mesmo alelo e a mesma fonte.",
+    "preset": "pigment",
+    "source": "https://doi.org/10.1093/hmg/ddab007",
+    "questions": [
+      {
+        "id": "10-1",
+        "prompt": "Uma variante define toda a cor da pele?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Apenas em europeus"
+        ],
+        "correct": 0,
+        "why": "A melanina participa da cor da pele, olhos e cabelos. A pigmentação depende de diversas diferenças hereditárias e fatores como a exposição solar. A distribuição de variantes não mede diretamente a cor de pele de indivíduos."
+      },
+      {
+        "id": "10-2",
+        "prompt": "Frequência de alelo de 80% significa 80% de pessoas com certa cor?",
+        "choices": [
+          "Não necessariamente",
+          "Sim",
+          "Sempre"
+        ],
+        "correct": 0,
+        "why": "A melanina participa da cor da pele, olhos e cabelos. A pigmentação depende de diversas diferenças hereditárias e fatores como a exposição solar. A distribuição de variantes não mede diretamente a cor de pele de indivíduos."
+      },
+      {
+        "id": "10-3",
+        "prompt": "Qual pigmento participa da cor da pele?",
+        "choices": [
+          "Melanina",
+          "Glicogênio",
+          "Amido"
+        ],
+        "correct": 0,
+        "why": "A melanina participa da cor da pele, olhos e cabelos. A pigmentação depende de diversas diferenças hereditárias e fatores como a exposição solar. A distribuição de variantes não mede diretamente a cor de pele de indivíduos."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Adaptações ambientais",
+    "lesson": "A adaptação evolutiva envolve mudanças de frequência entre gerações. Exemplo: diferenças próximas de LCT estão associadas à digestão do açúcar do leite na idade adulta. No Tibete, diferenças em EPAS1 foram relacionadas à resposta ao baixo oxigênio. Não existe uma adaptação melhor em todo ambiente.",
+    "task": "Explore a digestão do leite em estudos africanos e seus intervalos publicados.",
+    "preset": "lactase",
+    "source": "https://doi.org/10.1038/ng1946",
+    "questions": [
+      {
+        "id": "11-1",
+        "prompt": "A persistência da lactase se relaciona a quê?",
+        "choices": [
+          "Digestão do açúcar do leite na idade adulta",
+          "Cor dos olhos",
+          "Altura apenas"
+        ],
+        "correct": 0,
+        "why": "A adaptação evolutiva envolve mudanças de frequência entre gerações. Exemplo: diferenças próximas de LCT estão associadas à digestão do açúcar do leite na idade adulta. No Tibete, diferenças em EPAS1 foram relacionadas à resposta ao baixo oxigênio. Não existe uma adaptação melhor em todo ambiente."
+      },
+      {
+        "id": "11-2",
+        "prompt": "EPAS1 foi estudado em relação a quê?",
+        "choices": [
+          "Resposta ao baixo oxigênio",
+          "Digestão do leite",
+          "Tipo sanguíneo"
+        ],
+        "correct": 0,
+        "why": "A adaptação evolutiva envolve mudanças de frequência entre gerações. Exemplo: diferenças próximas de LCT estão associadas à digestão do açúcar do leite na idade adulta. No Tibete, diferenças em EPAS1 foram relacionadas à resposta ao baixo oxigênio. Não existe uma adaptação melhor em todo ambiente."
+      },
+      {
+        "id": "11-3",
+        "prompt": "Uma adaptação é vantagem em todo ambiente?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Sempre que rara"
+        ],
+        "correct": 0,
+        "why": "A adaptação evolutiva envolve mudanças de frequência entre gerações. Exemplo: diferenças próximas de LCT estão associadas à digestão do açúcar do leite na idade adulta. No Tibete, diferenças em EPAS1 foram relacionadas à resposta ao baixo oxigênio. Não existe uma adaptação melhor em todo ambiente."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "DNA antigo",
+    "lesson": "Pesquisadores recuperam fragmentos de DNA de restos antigos. A preservação, a contaminação e o número de amostras limitam as conclusões. Comparações entre épocas geralmente envolvem pessoas diferentes, não as mesmas pessoas acompanhadas.",
+    "task": "Explore a série EPAS1: quatro recortes, não uma trajetória individual.",
+    "preset": "ancient",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022901/",
+    "questions": [
+      {
+        "id": "12-1",
+        "prompt": "As amostras de épocas diferentes são as mesmas pessoas?",
+        "choices": [
+          "Geralmente não",
+          "Sempre",
+          "Apenas no Tibete"
+        ],
+        "correct": 0,
+        "why": "Pesquisadores recuperam fragmentos de DNA de restos antigos. A preservação, a contaminação e o número de amostras limitam as conclusões. Comparações entre épocas geralmente envolvem pessoas diferentes, não as mesmas pessoas acompanhadas."
+      },
+      {
+        "id": "12-2",
+        "prompt": "O DNA antigo pode ter problemas de quê?",
+        "choices": [
+          "Preservação e contaminação",
+          "Apenas cor",
+          "Nenhum"
+        ],
+        "correct": 0,
+        "why": "Pesquisadores recuperam fragmentos de DNA de restos antigos. A preservação, a contaminação e o número de amostras limitam as conclusões. Comparações entre épocas geralmente envolvem pessoas diferentes, não as mesmas pessoas acompanhadas."
+      },
+      {
+        "id": "12-3",
+        "prompt": "Uma série histórica isolada prova a causa de uma mudança?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se houver aumento"
+        ],
+        "correct": 0,
+        "why": "Pesquisadores recuperam fragmentos de DNA de restos antigos. A preservação, a contaminação e o número de amostras limitam as conclusões. Comparações entre épocas geralmente envolvem pessoas diferentes, não as mesmas pessoas acompanhadas."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Genética e saúde",
+    "lesson": "Algumas variantes influenciam riscos ou respostas biológicas, mas risco não é diagnóstico. Contexto clínico, ambiente e história familiar importam. O observatório não analisa seu DNA nem prescreve tratamentos.",
+    "task": "Explore as limitações e fontes de uma associação; não use frequências populacionais como diagnóstico.",
+    "preset": "all",
+    "source": "https://www.genome.gov/genetics-glossary",
+    "questions": [
+      {
+        "id": "13-1",
+        "prompt": "Uma associação genética é diagnóstico individual?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se for comum"
+        ],
+        "correct": 0,
+        "why": "Algumas variantes influenciam riscos ou respostas biológicas, mas risco não é diagnóstico. Contexto clínico, ambiente e história familiar importam. O observatório não analisa seu DNA nem prescreve tratamentos."
+      },
+      {
+        "id": "13-2",
+        "prompt": "O que importa na avaliação clínica?",
+        "choices": [
+          "Contexto clínico e outras evidências",
+          "Somente origem",
+          "Apenas um alelo"
+        ],
+        "correct": 0,
+        "why": "Algumas variantes influenciam riscos ou respostas biológicas, mas risco não é diagnóstico. Contexto clínico, ambiente e história familiar importam. O observatório não analisa seu DNA nem prescreve tratamentos."
+      },
+      {
+        "id": "13-3",
+        "prompt": "O observatório faz teste genético pessoal?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se informar idade"
+        ],
+        "correct": 0,
+        "why": "Algumas variantes influenciam riscos ou respostas biológicas, mas risco não é diagnóstico. Contexto clínico, ambiente e história familiar importam. O observatório não analisa seu DNA nem prescreve tratamentos."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Interpretação de porcentagens",
+    "lesson": "Uma frequência é uma proporção. Se 20 de 100 cópias têm uma versão, a frequência é 20%. De 20% a 30% há 10 pontos percentuais, não aumento relativo de 10%. Zero e falta de dados são distintos.",
+    "task": "Escolha dois registros comparáveis e observe a diferença e o número de cópias.",
+    "preset": "1kg",
+    "source": "https://www.internationalgenome.org/data-portal/data-collection/phase3",
+    "questions": [
+      {
+        "id": "14-1",
+        "prompt": "20 de 100 cópias equivalem a quê?",
+        "choices": [
+          "20%",
+          "80%",
+          "2%"
+        ],
+        "correct": 0,
+        "why": "Uma frequência é uma proporção. Se 20 de 100 cópias têm uma versão, a frequência é 20%. De 20% a 30% há 10 pontos percentuais, não aumento relativo de 10%. Zero e falta de dados são distintos."
+      },
+      {
+        "id": "14-2",
+        "prompt": "De 20% para 30%, qual é a diferença direta?",
+        "choices": [
+          "10 pontos percentuais",
+          "50 pontos percentuais",
+          "30 pontos percentuais"
+        ],
+        "correct": 0,
+        "why": "Uma frequência é uma proporção. Se 20 de 100 cópias têm uma versão, a frequência é 20%. De 20% a 30% há 10 pontos percentuais, não aumento relativo de 10%. Zero e falta de dados são distintos."
+      },
+      {
+        "id": "14-3",
+        "prompt": "Sem dados significa zero?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Somente em genética"
+        ],
+        "correct": 0,
+        "why": "Uma frequência é uma proporção. Se 20 de 100 cópias têm uma versão, a frequência é 20%. De 20% a 30% há 10 pontos percentuais, não aumento relativo de 10%. Zero e falta de dados são distintos."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Limitações das pesquisas",
+    "lesson": "Amostras têm tamanho e critérios de inclusão. Resultados podem não representar países inteiros. Uma estimativa tem incerteza. Comparações exigem unidades e métodos compatíveis. Não se deve misturar grupos sobrepostos.",
+    "task": "Veja os campos N, AC e AN e o localizador de fonte. Ausência de denominador não permite inventá-lo.",
+    "preset": "all",
+    "source": "https://www.genome.gov/about-genomics/policy-issues/population-descriptors-in-genomics",
+    "questions": [
+      {
+        "id": "15-1",
+        "prompt": "Um resultado amostral representa necessariamente todo o país?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se tiver 100 pessoas"
+        ],
+        "correct": 0,
+        "why": "Amostras têm tamanho e critérios de inclusão. Resultados podem não representar países inteiros. Uma estimativa tem incerteza. Comparações exigem unidades e métodos compatíveis. Não se deve misturar grupos sobrepostos."
+      },
+      {
+        "id": "15-2",
+        "prompt": "Se falta o denominador, podemos inventar um?",
+        "choices": [
+          "Não",
+          "Sim",
+          "Se for plausível"
+        ],
+        "correct": 0,
+        "why": "Amostras têm tamanho e critérios de inclusão. Resultados podem não representar países inteiros. Uma estimativa tem incerteza. Comparações exigem unidades e métodos compatíveis. Não se deve misturar grupos sobrepostos."
+      },
+      {
+        "id": "15-3",
+        "prompt": "Podemos comparar medidas diferentes diretamente?",
+        "choices": [
+          "Não sem justificar compatibilidade",
+          "Sempre",
+          "Se tiverem o mesmo nome"
+        ],
+        "correct": 0,
+        "why": "Amostras têm tamanho e critérios de inclusão. Resultados podem não representar países inteiros. Uma estimativa tem incerteza. Comparações exigem unidades e métodos compatíveis. Não se deve misturar grupos sobrepostos."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Investigação científica independente",
+    "lesson": "Uma investigação começa com pergunta clara, recorte, fonte e método. Registre os resultados, limitações e versão dos dados. Separe observação, hipótese e conclusão. A reprodução depende de conservar a seleção e as referências.",
+    "task": "Faça uma pergunta, aplique filtros, compare resultados compatíveis e exporte um relatório com fontes e identificadores.",
+    "preset": "all",
+    "source": "https://www.internationalgenome.org/data-portal/data-collection/phase3",
+    "questions": [
+      {
+        "id": "16-1",
+        "prompt": "O que torna uma análise reproduzível?",
+        "choices": [
+          "Dados, critérios, versão e método registrados",
+          "Apenas uma conclusão",
+          "Uma imagem sem fonte"
+        ],
+        "correct": 0,
+        "why": "Uma investigação começa com pergunta clara, recorte, fonte e método. Registre os resultados, limitações e versão dos dados. Separe observação, hipótese e conclusão. A reprodução depende de conservar a seleção e as referências."
+      },
+      {
+        "id": "16-2",
+        "prompt": "O que deve acompanhar uma conclusão?",
+        "choices": [
+          "Limitações e evidências",
+          "Apenas certeza",
+          "Uma classificação por raça"
+        ],
+        "correct": 0,
+        "why": "Uma investigação começa com pergunta clara, recorte, fonte e método. Registre os resultados, limitações e versão dos dados. Separe observação, hipótese e conclusão. A reprodução depende de conservar a seleção e as referências."
+      },
+      {
+        "id": "16-3",
+        "prompt": "Qual é a primeira etapa de uma investigação?",
+        "choices": [
+          "Pergunta clara",
+          "Escolher a conclusão",
+          "Apagar dados divergentes"
+        ],
+        "correct": 0,
+        "why": "Uma investigação começa com pergunta clara, recorte, fonte e método. Registre os resultados, limitações e versão dos dados. Separe observação, hipótese e conclusão. A reprodução depende de conservar a seleção e as referências."
+      }
+    ]
+  }
+]
