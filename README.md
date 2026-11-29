@@ -26,3 +26,6 @@ Mantém os 317 registros e o layout original. A camada research.js + research-la
 
 ## v2.2.0 — linguagem simples
 Explicações contextuais dos filtros, atalhos, seletores e resultados; texto adaptativo por recorte, comparação, mapa, série temporal e atlas. Relatório simples padrão e modo científico completo preservado (com apêndice explicativo). Sem IA externa, sem novas bases, sem inferências individuais. Textos determinados pelas observações e regras explícitas; exportação TXT/HTML/PDF continua local. Testes de ausência de dados, comparação, série temporal, filtros, escopo e preservação da base.
+
+## v2.3.0 — alfabetização genética verificável
+Trilha Aprender, glossário de 15 conceitos, exercícios com feedback local e questões adaptadas a contagens e zeros do recorte. Referências educativas NHGRI (glossário e descritores populacionais) e IGSR. Mantém distinção entre estimativa e observação, contagem de cópias e pessoas, associação e causa, falta de informação e zero, e todos os empates nos extremos. Testes de interface incluem interação correta/incorreta, cobertura de IDs, fontes, contagens e ajuda acessível. Não constitui validação pedagógica em usuários humanos nem diagnóstico genético. Nenhum novo conjunto de dados.

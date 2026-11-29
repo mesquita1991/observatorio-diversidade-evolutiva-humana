@@ -48,12 +48,12 @@ function plainFilterValue(k,v){
  return v;
 }
 function plainRow(r){
- let s='No grupo '+r.population+(r.time_order!=null?' ('+r.sample_period+')':'')+', '+plainPct(r.frequency)+' foi a proporção encontrada de '+plainMeasures(r)+'.';
+ let s='No grupo '+r.population+(r.time_order!=null?' ('+r.sample_period.replace('AP','antes de 1950')+')':'')+', o resultado de '+r.gene+' ('+r.variant+', versão '+r.allele+') foi '+plainPct(r.frequency)+': proporção '+(r.measure.toLowerCase().includes('estimada')?'estimada':'observada')+' de '+plainMeasures(r)+'.';
  if(r.n_alleles!=null&&r.allele_count!=null)s+=' O estudo contou '+r.allele_count+' cópias dessa versão entre '+r.n_alleles+' cópias de DNA examinadas.';
  else if(r.n_individuals!=null)s+=' O número de participantes ou amostras informado pelo estudo é '+r.n_individuals+'; não foi usado para calcular uma nova contagem de cópias.';
  if(r.ci_low!=null&&r.ci_high!=null)s+=' O estudo estimou uma faixa de incerteza de '+plainPct(r.ci_low)+' a '+plainPct(r.ci_high)+'.';
- if(r.frequency===0)s+=' Não encontrar essa versão no grupo estudado não prova que ela seja inexistente fora dele.';
- if(r.frequency===1)s+=' Todas as cópias ou unidades avaliadas apresentaram essa versão; isso não prova que todas as pessoas dessa origem a tenham.';
+ if(r.frequency===0)s+=' O resultado zero não prova que essa versão seja inexistente fora do grupo estudado.';
+ if(r.frequency===1)s+=' O resultado foi de 100% na medida publicada; isso não prova que todas as pessoas dessa origem tenham essa versão.';
  return s;
 }
 function plainBuckets(rows){
@@ -91,12 +91,12 @@ function plainNarrative(mode,full=false){
    p.push('Sobre '+markerLabel(r)+': '+(plainGenes[r.gene]||'O estudo identificou esta diferença no DNA. Consulte a fonte para entender a relação com o corpo.'));
    if(bucket.length===1)p.push(plainRow(r));
    else{
-    const sorted=bucket.slice().sort((a,b)=>a.frequency-b.frequency),lo=sorted[0],hi=sorted.at(-1);
-    p.push('Nesta comparação de '+bucket.length+' registros semelhantes, as porcentagens vão de '+plainPct(lo.frequency)+' a '+plainPct(hi.frequency)+'. '+(lo.frequency===hi.frequency?'Os valores são iguais.':'O menor valor foi observado em '+lo.population+' e o maior em '+hi.population+'.'));
+    const sorted=bucket.slice().sort((a,b)=>a.frequency-b.frequency),lo=sorted[0],hi=sorted.at(-1),low=sorted.filter(r=>r.frequency===lo.frequency).map(r=>r.population),high=sorted.filter(r=>r.frequency===hi.frequency).map(r=>r.population);
+    p.push('Nesta comparação de '+bucket.length+' registros semelhantes, as porcentagens vão de '+plainPct(lo.frequency)+' a '+plainPct(hi.frequency)+'. '+(lo.frequency===hi.frequency?'Os valores são iguais.':'Menor valor: '+low.join('; ')+'. Maior valor: '+high.join('; ')+'.'));
     if(full)for(const item of bucket)p.push(plainRow(item));
    }
   }
-  if(!full&&buckets.length>4)p.push('Há mais '+(buckets.length-4)+' conjuntos de resultados. O texto completo abaixo, disponível no relatório, descreve todos eles.');
+  if(!full&&buckets.length>4)p.push('Há mais '+(buckets.length-4)+' conjuntos de resultados. O relatório completo descreve todos eles.');
  }
  if(rows.some(r=>r.sample_scope==='1KG superpopulação (sobreposta)'))p.push('Os grupos maiores do projeto 1000 Genomas incluem grupos menores. Somá-los contaria algumas pessoas mais de uma vez.');
  p.push('Esses resultados descrevem as pessoas estudadas. Não permitem prever a aparência, a saúde ou as capacidades de uma pessoa, nem definir raças humanas. Uma diferença no DNA não determina sozinha uma característica. Os resultados ausentes e os valores zero têm significados diferentes.');

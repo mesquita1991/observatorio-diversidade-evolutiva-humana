@@ -24,6 +24,16 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[360,800]]){
  await page.selectOption('#f_variant','rs1426654');
  assert.equal(await page.locator('#records tbody tr').count(),26);
  assert.equal(await page.locator('#b option').count(),25);
+ assert.equal(await page.locator('#edu-glossary details').count(),15);
+ await page.click('#edu-practice');
+ assert.ok(await page.locator('#edu-quiz fieldset').count()>=5);
+ await page.locator('input[name="edu-q0"][value="1"]').check();
+ assert.ok((await page.locator('#edu-feedback-0').innerText()).startsWith('Correto.'));
+ assert.ok((await page.locator('#edu-score').innerText()).includes('1 corretas'));
+ await page.locator('input[name="edu-q0"][value="0"]').check();
+ assert.ok((await page.locator('#edu-feedback-0').innerText()).startsWith('Revise'));
+ await page.locator('#edu-quiz').evaluate(e=>e.closest('details').open=false);
+ assert.equal(await page.locator('#records tbody tr').count(),26);
  assert.equal(await page.evaluate(()=>makeReport('selection').rows.length),26);
  assert.equal(await page.evaluate(()=>makeReport('map').rows.length),26);
  const report=await page.evaluate(()=>makeReport('comparison'));
@@ -60,6 +70,13 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844],[360,800]]){
  assert.equal(await page.evaluate(()=>makeReport('time').rows.length),4);
  assert.ok(await page.evaluate(()=>plainDocument('time').text.includes('50 pontos percentuais')));
  assert.equal(await page.evaluate(()=>plainDocument('all').rows.length),317);
+ const fidelity=await page.evaluate(()=>{
+  const doc=plainDocument('all'),ids=new Set(doc.rows.map(r=>r.id));
+  return {ids:ids.size,missing:all.filter(r=>!ids.has(r.id)||!doc.text.includes(r.variant)||!doc.text.includes(r.source_url)).length,
+  denominators:all.filter(r=>r.allele_count!=null&&r.n_alleles!=null).every(r=>plainRow(r).includes(r.allele_count+' cópias')&&plainRow(r).includes(r.n_alleles+' cópias')),
+  covered:filterDefs.every(([k])=>Boolean(plainHelp[k])&&document.getElementById('f_'+k).getAttribute('aria-describedby')==='help-'+k)};
+ });
+ assert.deepEqual(fidelity,{ids:317,missing:0,denominators:true,covered:true});
  assert.ok(await page.evaluate(()=>plainDocument('all').text.includes('mais de uma vez')));
  await page.selectOption('#reportlevel','plain');
  await page.selectOption('#reportmode','all');
